@@ -4,7 +4,7 @@
 
 | 分类 | 已收录 | 能完成的工作 |
 | --- | ---: | --- |
-| [视频生产](skills/video-production/) | 6 | 中文脚本、拍摄分镜、配音、转写、视频动效、字幕审校 |
+| [视频生产](skills/video-production/) | 11 | 中文脚本、分镜、实拍剪辑、动效、批量渲染、生成式素材、配音转写与字幕审校 |
 
 ## 从一个视频任务开始
 
@@ -16,13 +16,13 @@
 
 ## 安装
 
-下载或克隆本仓库，在仓库根目录运行以下命令。需要 Python 3.10 或更新版本，完整安装还需 Codex 自带的 `skill-installer` 和网络连接。
+下载或克隆本仓库，在仓库根目录运行以下命令。需要 Python 3.10 或更新版本，完整安装还需 Git、Codex 自带的 `skill-installer` 和网络连接。
 
 ```sh
 python skills/video-production/install.py
 ```
 
-只想装仓库里的三个中文技能时，加 `--local-only` 即可离线安装。加 `--dry-run` 可以先看计划。安装器跳过已有同名目录，不覆盖本地改动。配音、转写和渲染的运行条件见[视频生产说明](skills/video-production/README.md)。
+只安装[文章提到的六项](skills/video-production/README.md#文章中的六项)时，加 `--article-only`。只装本库三个中文技能时，加 `--local-only` 即可离线安装。加 `--dry-run` 可以先看计划。安装器跳过已有同名目录，不覆盖本地改动。配音、转写和渲染的运行条件见[视频生产说明](skills/video-production/README.md)。
 
 ## 目录约定
 
