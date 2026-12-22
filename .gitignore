@@ -1,0 +1,14 @@
+# 本地环境与临时文件
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# 本地素材与导出文件
+/footage/
+/outputs/
+/work/
+node_modules/
