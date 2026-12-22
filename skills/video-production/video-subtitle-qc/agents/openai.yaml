@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文字幕审校"
+  short_description: "检查 SRT 字幕的时间轴、断句和阅读速度，按需修订并复检"
+  default_prompt: "请用 $video-subtitle-qc 检查这份中文字幕，列出需要调整的时间码和修改建议。"
