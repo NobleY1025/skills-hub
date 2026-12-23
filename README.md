@@ -6,6 +6,7 @@
 | --- | ---: | --- |
 | [视频生产](skills/video-production/) | 11 | 中文脚本、分镜、实拍剪辑、动效、批量渲染、生成式素材、配音转写与字幕审校 |
 | [PPT 制作](skills/ppt/) | 4 | 原生模板套版、图片版演示文稿、截图还原、可编辑 PPTX |
+| [模拟类](skills/simulation/) | 1 | 用女娲从公开资料中提炼人物的思考方式，生成可复用的人物视角技能 |
 
 ## 从一个任务开始
 
@@ -16,6 +17,8 @@
 > 用 $video-script-zh 写一个 30 秒手冲咖啡教程，给刚买滤杯的人看。保留 5 秒听水声。再用 $video-storyboard 拆成可以用手机拍的竖屏分镜。
 
 > 用 $video-subtitle-qc 检查这份 SRT，列出字幕重叠和来不及读完的位置，先保留原文。
+
+> 用 $huashu-nuwa 做一个费曼视角的技能，重点研究他如何发现自己没弄懂的地方。先给我看资料来源。
 
 ## 安装
 
@@ -37,7 +40,15 @@ python skills/video-production/install.py
 
 只安装[视频文章提到的六项](skills/video-production/README.md#文章中的六项)时，加 `--article-only`。只装本库三个中文技能时，加 `--local-only` 即可离线安装。配音、转写和渲染的运行条件见[视频生产说明](skills/video-production/README.md)。
 
-两个分类都支持 `--dry-run` 预览安装计划，默认跳过已有同名目录。
+### 模拟类
+
+```sh
+python skills/simulation/install.py
+```
+
+安装[女娲](skills/simulation/README.md)（`$huashu-nuwa`）。上游的人物示例可单独查阅，不会一并安装。
+
+各分类都支持 `--dry-run` 预览安装计划，默认跳过已有同名目录。
 
 ## 目录约定
 
