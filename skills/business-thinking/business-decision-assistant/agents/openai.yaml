@@ -1,0 +1,4 @@
+interface:
+  display_name: "商务决策助手"
+  short_description: "评估项目是否值得接，算清利润与垫资，找出应争取的合作条件与下一步"
+  default_prompt: "请用 $business-decision-assistant 帮我看看这个项目能不能做，哪些条件不谈妥就要暂缓？"

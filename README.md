@@ -7,6 +7,10 @@
 | [视频生产](skills/video-production/) | 11 | 中文脚本、分镜、实拍剪辑、动效、批量渲染、生成式素材、配音转写与字幕审校 |
 | [PPT 制作](skills/ppt/) | 4 | 原生模板套版、图片版演示文稿、截图还原、可编辑 PPTX |
 | [模拟类](skills/simulation/) | 1 | 用女娲从公开资料中提炼人物的思考方式，生成可复用的人物视角技能 |
+| [商业思维类](skills/business-thinking/) | 7 | 商务决策助手、商业诊断、决策复盘、对标、模式画布、战略审查与竞争分析 |
+| [商务业务类](skills/business-development/) | 7 | 开发客户、识别决策人、准备销售材料、设计合作、审核报价、谈判与推进签约 |
+| [企业管理类](skills/enterprise-management/) | 4 | 公司战略、资金规划、运营流程与团队管理 |
+| [工作效率类](skills/work-efficiency/) | 3 | 会议纪要、风险预判、项目排期与资源管理 |
 
 ## 从一个任务开始
 
@@ -19,6 +23,10 @@
 > 用 $video-subtitle-qc 检查这份 SRT，列出字幕重叠和来不及读完的位置，先保留原文。
 
 > 用 $huashu-nuwa 做一个费曼视角的技能，重点研究他如何发现自己没弄懂的地方。先给我看资料来源。
+
+> 用 $business-decision-assistant 看看这个项目能不能做。把报价和付款计划分开算，告诉我哪些条件要先谈妥。内部底价和给客户的回复分开写。
+
+综合问题可从[商务决策助手](skills/business-thinking/business-decision-assistant/SKILL.md)开始。它会按问题选择已安装的专项技能。只想做某个环节时，也可以直接说“整理这份会议纪要”或“帮我准备明天的价格谈判”。
 
 ## 安装
 
@@ -47,6 +55,21 @@ python skills/simulation/install.py
 ```
 
 安装[女娲](skills/simulation/README.md)（`$huashu-nuwa`）。上游的人物示例可单独查阅，不会一并安装。
+
+### 商务与工作
+
+四类共 21 项，含本库的中文商务决策助手和六个上游仓库的 20 项专项技能。以下命令依次用于预览、全量安装和按名称选装。各分类也可以单独运行自己的 `install.py`。
+
+```sh
+python3 skills/install_work.py --dry-run
+python3 skills/install_work.py
+python3 skills/install_work.py --only business-decision-assistant deal-desk negotiation
+```
+
+- 默认装到 `$CODEX_HOME/skills`，未设置时用 `~/.codex/skills`。用 `--dest 目录` 可另选位置。单独安装商务决策助手可离线完成。
+- [来源与版本清单](skills/work-skills.json)记录每项的路径、原作者、固定提交和校验值。安装器按来源分批获取，核对文件与许可证后在本机生成中文入口。已有中文入口的三项 dbskill 保留原文件，使用范围见[上游条款](https://github.com/dontbesilent2025/dbskill/blob/d102fa09dabe5cb7f547c8bf7918c6d6e727cd12/LICENSE)。
+- 其余专项技能保留上游核心方法、英文参考资料及配套脚本，补充中文说明和调用示例。[成交推进计划](skills/business-development/close-plan-codex.md)可直接使用会议记录，无需预先连接 CRM。安装不会改动工作规则，也不会接通外部业务系统。
+- 用虚构数据试跑[报价与垫资测算](skills/business-thinking/business-decision-assistant/references/project-math.md)或[项目资源分析](skills/work-efficiency/senior-pm-input.md)。示例数字、行业默认值和审批建议都需要按实际业务核实。
 
 各分类都支持 `--dry-run` 预览安装计划，默认跳过已有同名目录。
 

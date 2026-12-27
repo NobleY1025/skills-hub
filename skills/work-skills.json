@@ -1,0 +1,255 @@
+{
+  "sources": {
+    "dontbesilent2025": {
+      "author": "dontbesilent",
+      "repo": "dontbesilent2025/dbskill",
+      "url": "https://github.com/dontbesilent2025/dbskill",
+      "ref": "d102fa09dabe5cb7f547c8bf7918c6d6e727cd12",
+      "license": "dbskill",
+      "license_sha256": "bcb7cc04af10a17b839763b9de28a8d0ae6288d3d1d6b75cfeeed86a03099430"
+    },
+    "phuryn": {
+      "author": "Pawel Huryn",
+      "repo": "phuryn/pm-skills",
+      "url": "https://github.com/phuryn/pm-skills",
+      "ref": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "license": "MIT",
+      "license_sha256": "a2c922f9b81b4f40347ddfa79c38eda0f1278b5a6d108bd4099b4da254c774ee"
+    },
+    "wondelai": {
+      "author": "Wondel.ai sp. z o.o.",
+      "repo": "wondelai/skills",
+      "url": "https://github.com/wondelai/skills",
+      "ref": "5702729f134fbaeb290d59ef438f561826affcb1",
+      "license": "MIT",
+      "license_sha256": "87c3c90f9e673a76b8ca81049b8fe30996b910a7a80140c3ed57a2ee922d2579"
+    },
+    "alirezarezvani": {
+      "author": "Alireza Rezvani",
+      "repo": "alirezarezvani/claude-skills",
+      "url": "https://github.com/alirezarezvani/claude-skills",
+      "ref": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+      "license": "MIT",
+      "license_sha256": "a20126646f93d32a8989c3cf4772d59194f405034f7babe7daebeac22b8ab151"
+    },
+    "coreyhaines31": {
+      "author": "Corey Haines",
+      "repo": "coreyhaines31/marketingskills",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "ref": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "license": "MIT",
+      "license_sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+    },
+    "anthropics": {
+      "author": "Anthropic",
+      "repo": "anthropics/knowledge-work-plugins",
+      "url": "https://github.com/anthropics/knowledge-work-plugins",
+      "ref": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "license": "Apache-2.0",
+      "license_sha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26"
+    }
+  },
+  "skills": [
+    {
+      "name": "business-decision-assistant",
+      "category": "business-thinking",
+      "title": "商务决策助手",
+      "source": "local",
+      "path": "business-thinking/business-decision-assistant"
+    },
+    {
+      "name": "dbs-diagnosis",
+      "category": "business-thinking",
+      "title": "商业模式诊断",
+      "source": "dontbesilent2025",
+      "path": "skills/dbs-diagnosis",
+      "sha256": "b6bcf97db3b7d332ac02099b148fb4c88f837b15df14d100db2f27b42c7e206f"
+    },
+    {
+      "name": "dbs-decision",
+      "category": "business-thinking",
+      "title": "商业决策复盘",
+      "source": "dontbesilent2025",
+      "path": "skills/dbs-decision",
+      "sha256": "65d211eb8bc8126e94d745f4bb276106ed7e750701f4dd646040514e53a8fe7a"
+    },
+    {
+      "name": "dbs-benchmark",
+      "category": "business-thinking",
+      "title": "对标分析",
+      "source": "dontbesilent2025",
+      "path": "skills/dbs-benchmark",
+      "sha256": "e66411b202fbd7e0b657cd669500f288daac084053fc86c3229607d6b7067d54"
+    },
+    {
+      "name": "business-model",
+      "category": "business-thinking",
+      "title": "商业模式画布",
+      "source": "phuryn",
+      "path": "pm-product-strategy/skills/business-model",
+      "sha256": "7694ca5b679746daec2577252d1be4566b124cde9760d995a4e308757621f35a",
+      "description": "按九个模块整理商业模式画布，连接客户、价值、渠道、收入与成本。",
+      "example": "把这套设备租赁方案整理成商业模式画布，列出缺证据的环节。"
+    },
+    {
+      "name": "strategy-red-team",
+      "category": "business-thinking",
+      "title": "战略反方审查",
+      "source": "phuryn",
+      "path": "pm-execution/skills/strategy-red-team",
+      "sha256": "6962607a5005c94d71441f8226b6faea1428286aeb527b1a27aa10f84f3fd3c5",
+      "description": "挑战战略或方案的关键假设，找出最便宜的验证方法和应当停止的条件。",
+      "example": "从反方审查这份扩张方案，找出哪条假设一旦失效就该停。"
+    },
+    {
+      "name": "competitor-analysis",
+      "category": "business-thinking",
+      "title": "竞争对手分析",
+      "source": "phuryn",
+      "path": "pm-market-research/skills/competitor-analysis",
+      "sha256": "cc1827ef549bc29d4fddba7fc436b7d8af24197943fe7d225a1a03a3c44ea303",
+      "description": "比较客户能选择的竞品、替代方案和维持现状的成本，找出差异化机会。",
+      "example": "比较这两家同行与保留人工的方案，按客户的决策标准排序。"
+    },
+    {
+      "name": "negotiation",
+      "category": "business-development",
+      "title": "商务谈判",
+      "source": "wondelai",
+      "path": "negotiation",
+      "sha256": "11451e6da6981c9e543081114904857963d840e58a855ad613177ac38c4a737b",
+      "description": "准备价格、账期或合同谈判，明确让步底线、交换条件、话术和备选方案。",
+      "example": "客户要求降价并延长账期，帮我设计能换回预付款的谈法。"
+    },
+    {
+      "name": "prospecting",
+      "category": "business-development",
+      "title": "客户开发与调研",
+      "source": "coreyhaines31",
+      "path": "skills/prospecting",
+      "sha256": "97a3962774435a3f73c6ce58765936e81b805a6a4c1977fbb4019d93b3c5b544",
+      "description": "根据目标客户画像和购买信号筛选潜在客户，为销售线索分级并标注依据。",
+      "example": "从这份展会名录里挑出优先跟进的客户，标明仍需核实的购买信号。"
+    },
+    {
+      "name": "sales-enablement",
+      "category": "business-development",
+      "title": "销售材料与异议处理",
+      "source": "coreyhaines31",
+      "path": "skills/sales-enablement",
+      "sha256": "f4580b4d5083d16a34ad510912f5ba6d6e77a43f4b26592fea06a0ef54e597af",
+      "description": "面向客户或销售团队制作提案、产品说明、演示提纲和客户异议答复。",
+      "example": "用现场测试记录回答客户对停线风险的担忧，写成一页销售材料。"
+    },
+    {
+      "name": "stakeholder-map",
+      "category": "business-development",
+      "title": "利益关系分析",
+      "source": "phuryn",
+      "path": "pm-execution/skills/stakeholder-map",
+      "sha256": "85be4aa4ef0ba74c75d8297e6a37e378602cbf8e565ee43d9ad2bbb36d1a2992",
+      "description": "梳理项目利益相关方的影响力与关注点，识别决策人、否决人及沟通顺序。",
+      "example": "梳理这笔订单的决策链和关键人，区分已确认角色和推测。"
+    },
+    {
+      "name": "partnerships-architect",
+      "category": "business-development",
+      "title": "商业合作设计",
+      "source": "alirezarezvani",
+      "path": "commercial/skills/partnerships-architect",
+      "sha256": "407538dba8f6d354b4f084fd25d751fc49fbf549e40c5db5776bdb6dd7bba2b1",
+      "description": "设计渠道、引荐、经销或集成商合作方式，明确分工、分成和退出条件。",
+      "example": "比较引荐和经销方案，列出交付责任、分成基数和结算条件。"
+    },
+    {
+      "name": "deal-desk",
+      "category": "business-development",
+      "title": "报价审核",
+      "source": "alirezarezvani",
+      "path": "commercial/skills/deal-desk",
+      "sha256": "0c03ac1aeec79dd134ba1b2ed42266eae2fd6437347255fc8fa55223310fa8fa",
+      "description": "针对单笔订单核对报价、折扣、利润、付款和合同风险，提示需要谁审批。",
+      "example": "算清客户要求降价的代价，列出应当升级审批的条款和可交换条件。"
+    },
+    {
+      "name": "close-plan",
+      "category": "business-development",
+      "title": "成交推进计划",
+      "source": "anthropics",
+      "path": "sales/skills/close-plan",
+      "sha256": "dfb8365d6984ad499aea9fb65d0309cfe0186bff52a0c33d1485b72f360688ae",
+      "description": "根据商机资料梳理客户购买理由，从目标签约日倒排双方行动、责任和依赖。",
+      "example": "根据这份纪要倒排签约步骤，标出未经双方确认的时间和责任人。"
+    },
+    {
+      "name": "ceo-advisor",
+      "category": "enterprise-management",
+      "title": "CEO 战略顾问",
+      "source": "alirezarezvani",
+      "path": "c-level-advisor/skills/ceo-advisor",
+      "sha256": "eb8094bcc52564ee5defc0f6c3ca921673adcf0b90b461cd554396240420e6f8",
+      "description": "评估公司级方向、资源配置、融资选择和董事会决策，明确不同路径的取舍。",
+      "example": "在扩张销售和增强交付中比较投入、风险和可逆性，给出选择依据。"
+    },
+    {
+      "name": "cfo-advisor",
+      "category": "enterprise-management",
+      "title": "CFO 财务顾问",
+      "source": "alirezarezvani",
+      "path": "c-level-advisor/skills/cfo-advisor",
+      "sha256": "bef494736768ac536feda8ca9930d13e83f194994ce7b96300f69ff28624f634",
+      "description": "分析企业现金流、资金能撑多久、单位经济性和融资稀释，比较经营情景。",
+      "example": "根据月度收支推算现金能撑多久，单列回款推迟的影响。"
+    },
+    {
+      "name": "coo-advisor",
+      "category": "enterprise-management",
+      "title": "COO 运营顾问",
+      "source": "alirezarezvani",
+      "path": "c-level-advisor/skills/coo-advisor",
+      "sha256": "7550b9689cb3e8fa99124c119ac35365993fae6b5c26895c643dbaa955790c2e",
+      "description": "识别跨部门流程瓶颈，设计运营节奏、岗位责任、关键指标和目标跟踪机制。",
+      "example": "从这些订单的等待时间找出跨部门瓶颈，给出负责人和观察指标。"
+    },
+    {
+      "name": "high-output-management",
+      "category": "enterprise-management",
+      "title": "高产出管理",
+      "source": "wondelai",
+      "path": "high-output-management",
+      "sha256": "1ad686f07b97ab63482dacbdf1014a26e27eb6e719baa0b78bbcfc8ea12973ad",
+      "description": "帮助团队主管准备一对一面谈、授权、绩效反馈、团队目标和管理节奏。",
+      "example": "准备一次主管面谈，讲清他能独立决定的事和需要上报的情况。"
+    },
+    {
+      "name": "summarize-meeting",
+      "category": "work-efficiency",
+      "title": "会议纪要",
+      "source": "phuryn",
+      "path": "pm-execution/skills/summarize-meeting",
+      "sha256": "95be3e9f17b627cb0696789ca3542299f3396e8319b6f62f5acd41c01b5157c5",
+      "description": "将会议录音转写或笔记整理成纪要，区分已定事项、分歧和带责任人的待办。",
+      "example": "整理这次项目会，列出决定、负责人、期限和仍有分歧的事项。"
+    },
+    {
+      "name": "pre-mortem",
+      "category": "work-efficiency",
+      "title": "项目风险预判",
+      "source": "phuryn",
+      "path": "pm-execution/skills/pre-mortem",
+      "sha256": "f748874f87b69864577dc851349cc020633123a173914d9082e7ea910ea95d47",
+      "description": "在项目启动、上线或交付前假设已经失败，倒推原因、预警信号和预防动作。",
+      "example": "假设三个月后未能验收，反推失败原因和本周能做的预防动作。"
+    },
+    {
+      "name": "senior-pm",
+      "category": "work-efficiency",
+      "title": "高级项目管理",
+      "source": "alirezarezvani",
+      "path": "project-management/skills/senior-pm",
+      "sha256": "9f85c3288d1aa227973474464586bdbf023d754f90e725a69f8cb047791d2258",
+      "description": "管理项目计划、里程碑、资源冲突和交付风险，编制项目周报与管理层汇报。",
+      "example": "检查两个项目的排期和资源冲突，列出延期风险和需要管理层拍板的事项。"
+    }
+  ]
+}

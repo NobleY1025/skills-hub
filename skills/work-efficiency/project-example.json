@@ -1,0 +1,57 @@
+{
+  "projects": [
+    {
+      "project_id": "P01",
+      "project_name": "装配线联调演示",
+      "id": "P01",
+      "name": "装配线联调演示",
+      "status": "in_progress",
+      "priority": "medium",
+      "planned_start": "2027-01-04",
+      "planned_end": "2027-03-01",
+      "forecasted_end": "2027-03-08",
+      "planned_budget": 100000,
+      "spent_to_date": 85000,
+      "forecasted_total_cost": 110000,
+      "planned_features": 10,
+      "completed_features": 8,
+      "completion_percentage": 80,
+      "total_defects": 2,
+      "resolved_defects": 2,
+      "critical_defects": 0,
+      "test_coverage": 0.85,
+      "risk_score": 20,
+      "start_date": "2027-01-04",
+      "target_end_date": "2027-03-01",
+      "complexity": "simple",
+      "estimated_hours": 192,
+      "required_skills": ["integration"],
+      "skill_requirements": {"integration": 192},
+      "current_allocation": [{"resource_id": "E01", "hours_per_week": 21.2}]
+    }
+  ],
+  "resources": [
+    {
+      "id": "E01",
+      "name": "联调工程师甲",
+      "role": "mid_engineer",
+      "max_hours_per_week": 40,
+      "current_utilization": 1.0,
+      "skills": ["integration"],
+      "skill_levels": {"integration": 1.0}
+    }
+  ],
+  "risks": [
+    {
+      "id": "R01",
+      "title": "外协夹具迟交影响联调",
+      "category": "schedule",
+      "probability": 4,
+      "impact": 5,
+      "owner": "项目负责人",
+      "status": "open",
+      "mitigation_strategy": "mitigate",
+      "mitigation_actions": ["确认交期并预约备用夹具"]
+    }
+  ]
+}
