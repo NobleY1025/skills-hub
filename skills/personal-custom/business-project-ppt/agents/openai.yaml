@@ -1,0 +1,4 @@
+interface:
+  display_name: "商务项目管理 PPT"
+  short_description: "用黑白灰和深红制作可编辑的项目周报、进度汇报与决策演示"
+  default_prompt: "用 $business-project-ppt 把这份材料做成项目汇报 PPT，突出结论、进度偏差和待决策事项，保留可编辑图表，不新增图片。"

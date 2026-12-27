@@ -1,10 +1,10 @@
 # Skills Hub · Codex 技能库
 
-本库收录 **8 个分类、37 个技能**。点击分类查看每个技能的用途、来源、安装方法和示例。
+本库收录 **8 个分类、38 个技能**。点击分类查看每个技能的用途、来源、安装方法和示例。
 
 | 分类 | 已收录 | 能完成的工作 |
 | --- | ---: | --- |
-| [个人定制类](skills/personal-custom/) | 1 | 商务决策助手，结合项目约束评估报价、垫资、交付与谈判条件 |
+| [个人定制类](skills/personal-custom/) | 2 | 商务决策助手评估报价、垫资和交付条件，商务项目管理 PPT 制作项目汇报与评审材料 |
 | [视频生产](skills/video-production/) | 11 | 中文脚本、分镜、实拍剪辑、动效、批量渲染、生成式素材、配音转写与字幕审校 |
 | [PPT 制作](skills/ppt/) | 4 | 原生模板套版、图片版演示文稿、截图还原、可编辑 PPTX |
 | [模拟类](skills/simulation/) | 1 | 用女娲从公开资料中提炼人物的思考方式，生成可复用的人物视角技能 |
@@ -16,6 +16,8 @@
 ## 从一个任务开始
 
 安装后，可以直接告诉 Codex 想做什么，也可以用 `$技能名` 指定某个环节。
+
+> 用 $business-project-ppt 把本周台账和会议纪要做成项目例会 PPT。正文讲进度偏差和需要拍板的事项，附录保留责任人、期限和验收标准。
 
 > 用 $gorden-image-ppt-gen 做两页项目进展样稿，采用蓝白汇报风格。第一页展示进度，第二页画流程。先给我看样稿。
 
@@ -39,7 +41,7 @@
 python3 skills/personal-custom/install.py
 ```
 
-可离线安装[商务决策助手](skills/personal-custom/)。已安装的助手无需重装，调用名仍是 `$business-decision-assistant`。要配齐它能调用的 20 个专项技能，运行下方的商务与工作全量安装命令。
+可离线安装[商务决策助手](skills/personal-custom/business-decision-assistant/SKILL.md)和[商务项目管理 PPT](skills/personal-custom/business-project-ppt/SKILL.md)。只安装项目汇报技能时，在命令末尾加 `--only business-project-ppt`。已有同名目录会跳过。
 
 ### PPT 制作
 
@@ -67,7 +69,7 @@ python skills/simulation/install.py
 
 ### 商务与工作
 
-商务与工作四类共 20 项专项技能。为方便组合使用，全量安装也包含个人定制类的商务决策助手，合计 21 项。以下命令依次用于预览、全量安装和按名称选装。各分类也可以单独运行自己的 `install.py`。
+商务与工作四类共 20 项专项技能。全量安装也包含个人定制类的 2 项技能，合计 22 项。以下命令依次用于预览、全量安装和按名称选装。各分类也可以单独运行自己的 `install.py`。
 
 ```sh
 python3 skills/install_work.py --dry-run

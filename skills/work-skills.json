@@ -58,6 +58,13 @@
       "path": "personal-custom/business-decision-assistant"
     },
     {
+      "name": "business-project-ppt",
+      "category": "personal-custom",
+      "title": "商务项目管理 PPT",
+      "source": "local",
+      "path": "personal-custom/business-project-ppt"
+    },
+    {
       "name": "dbs-diagnosis",
       "category": "business-thinking",
       "title": "商业模式诊断",

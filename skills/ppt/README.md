@@ -2,6 +2,8 @@
 
 [返回技能库](../../README.md) · [安装脚本](install.py) · [微信原文](https://mp.weixin.qq.com/s/YfqdUgpfx4Fi7Nv-LqadYg)
 
+项目例会和商务汇报可用个人定制类的[商务项目管理 PPT](../personal-custom/business-project-ppt/SKILL.md)。该技能采用黑白灰与深红点缀，未经明确允许不添加图片。它由[个人定制类安装脚本](../personal-custom/README.md#安装)单独安装。
+
 [原文链接指向的模板技能](https://github.com/GordenSun/GordenPPTSkill/tree/7d4a61cbd8363b92e4a30784f8ca460a0a2b0a33)与[正文介绍的三个图片工作流技能](https://github.com/GordenSun/GordenSuperPPTSkills/tree/8c05583dab8334182b71738e8dfbbec5c56a1951)由 Gorden Sun 分别维护。两者可以独立使用。
 
 > **模板使用范围**　原生模板包附带的 21 套模板和预览图限个人学习、研究及非商业教学讨论。作者明确禁止未经授权的商业使用，包括营利企业内部汇报。工作场景可使用自己有权使用的模板。详见[模板声明](https://github.com/GordenSun/GordenPPTSkill/blob/7d4a61cbd8363b92e4a30784f8ca460a0a2b0a33/NOTICE.md)。

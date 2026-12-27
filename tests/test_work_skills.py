@@ -8,6 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1] / "skills"
 ASSISTANT = "business-decision-assistant"
+PROJECT_PPT = "business-project-ppt"
 MATH = ROOT / "personal-custom" / ASSISTANT / "scripts/project_math.py"
 
 
@@ -20,8 +21,10 @@ class Installation(unittest.TestCase):
     def test_categories_preview_without_writes(self):
         catalog = json.loads((ROOT / "work-skills.json").read_text(encoding="utf-8"))
         items = catalog["skills"]
-        self.assertEqual(len({x["name"] for x in items}), 21)
-        self.assertEqual([x["category"] for x in items if x["name"] == ASSISTANT], ["personal-custom"])
+        self.assertEqual(len({x["name"] for x in items}), 22)
+        self.assertEqual(len(items), 22)
+        self.assertCountEqual([x["name"] for x in items if x["category"] == "personal-custom"],
+                              [ASSISTANT, PROJECT_PPT])
         with tempfile.TemporaryDirectory() as temp:
             dest = Path(temp) / "skills"
             full = run(ROOT / "install_work.py", "--dry-run", "--dest", dest)
@@ -50,6 +53,20 @@ class Installation(unittest.TestCase):
             entry.write_text("local edits", encoding="utf-8")
             run(ROOT / "install_work.py", "--only", ASSISTANT, "--dest", temp)
             self.assertEqual(entry.read_text(encoding="utf-8"), "local edits")
+            self.assertCountEqual(list(Path(temp).iterdir()), [skill, Path(temp) / PROJECT_PPT])
+
+    def test_project_ppt_selective_install_and_local_edits(self):
+        with tempfile.TemporaryDirectory() as temp:
+            run(ROOT / "personal-custom/install.py", "--only", PROJECT_PPT, "--dest", temp)
+            skill = Path(temp) / PROJECT_PPT
+            self.assertEqual(list(Path(temp).iterdir()), [skill])
+            for path in ("SKILL.md", "agents/openai.yaml", "references/layouts.md", "references/prompts.md"):
+                source = ROOT / "personal-custom" / PROJECT_PPT / path
+                self.assertEqual((skill / path).read_bytes(), source.read_bytes())
+            prompts = skill / "references/prompts.md"
+            prompts.write_text("local edits", encoding="utf-8")
+            run(ROOT / "install_work.py", "--only", PROJECT_PPT, "--dest", temp)
+            self.assertEqual(prompts.read_text(encoding="utf-8"), "local edits")
             self.assertEqual(list(Path(temp).iterdir()), [skill])
 
 
