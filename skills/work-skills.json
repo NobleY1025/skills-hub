@@ -52,10 +52,10 @@
   "skills": [
     {
       "name": "business-decision-assistant",
-      "category": "business-thinking",
+      "category": "personal-custom",
       "title": "商务决策助手",
       "source": "local",
-      "path": "business-thinking/business-decision-assistant"
+      "path": "personal-custom/business-decision-assistant"
     },
     {
       "name": "dbs-diagnosis",

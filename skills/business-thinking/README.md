@@ -4,11 +4,10 @@
 
 ## 先定问题，再选方法
 
-要综合判断一个项目值不值得接，可以从本库的[商务决策助手](business-decision-assistant/SKILL.md)开始。问题已经明确时，直接选下表中的专项技能。示例均为虚构项目。
+要综合判断一个项目值不值得接，可以从个人定制类的[商务决策助手](../personal-custom/)开始。问题已经明确时，直接选下表中的专项技能。示例均为虚构项目。
 
 | 中文名与调用名 | 适合解决的问题 | 可以这样说 |
 | --- | --- | --- |
-| 商务决策助手 `$business-decision-assistant` | 根据当前决策挑选已安装的专项技能，汇总建议、前提和下一步 | 帮我看看这个项目能不能做。客户愿意签首台，但要先免费试用三个月，验收后才付首款。 |
 | 商业模式诊断 `$dbs-diagnosis` | 从获客、成交到交付定位生意卡在哪里 | 工厂都愿意看演示，试用后却没人下单。先帮我找出最该验证的环节。 |
 | 商业决策复盘 `$dbs-decision` | 为长期决策立案，持续记录判断依据、结果与复盘 | 在已有的报价决策项目里回填这笔订单的成交结果，复盘三次让价时各自的判断。 |
 | 对标分析 `$dbs-benchmark` | 拆解可借鉴对象的做法，识别复制所需条件 | 这家设备商靠维保续费赚钱，哪些做法适合只有两名售后工程师的团队？ |
@@ -22,20 +21,14 @@
 - **已有案例想学习**。想学别人怎么做，选对标分析。想知道客户为什么选别人，选竞争对手分析。
 - **准备签单**。把客户的替代选项交给[商务业务类](../business-development/)的商务谈判，把价格和付款条件交给报价审核。若已确定要做，转到[工作效率类](../work-efficiency/)的项目风险预判，查交付中可能出错的环节。
 
-## 用一笔模拟订单试试
-
-> 用 $business-decision-assistant 帮我判断这单能不能接。设备原价 80 万，客户要求降价 8%。物料 41 万、安装 12 万、售后 3 万，成本固定，均为不含税口径。签约收 20%，然后采购、安装，验收收 70%，售后支出后再收 10% 尾款。贡献率至少 25%，最多垫资 32 万。验收标准还没定，明天怎么回采购？
-
-按[测算说明](business-decision-assistant/references/project-math.md)复核，原价下贡献率 30%，安装时垫资 37 万元。降价后贡献率降至 23.91%，垫资升至 38.28 万元。即使客户同意把预付款提高到 30%，垫资降到 30.92 万元，贡献率仍然不达标。谈判时要分别解决价格、付款节奏和验收标准。内部测算与对客户的回复应分开。
-
 ## 安装
 
-在仓库根目录运行。第一条预览，第二条安装本类全部七项，第三条演示按名称选装并指定目录。
+在仓库根目录运行。第一条预览，第二条安装本类全部六项，第三条演示按名称选装并指定目录。
 
 ```sh
 python3 skills/business-thinking/install.py --dry-run
 python3 skills/business-thinking/install.py
-python3 skills/business-thinking/install.py --only business-decision-assistant business-model --dest ./demo-skills
+python3 skills/business-thinking/install.py --only business-model strategy-red-team --dest ./demo-skills
 ```
 
-单独安装商务决策助手不会自动安装其他分类。需要跨类协作时，按[技能库安装说明](../../README.md)补齐相关技能。三项 `dbs-*` 由安装器从作者仓库获取，遵循 [dbskill 使用条款](https://github.com/dontbesilent2025/dbskill/blob/d102fa09dabe5cb7f547c8bf7918c6d6e727cd12/LICENSE)。本库只提供指向它们的索引和安装方法。
+三项 `dbs-*` 由安装器从作者仓库获取，遵循 [dbskill 使用条款](https://github.com/dontbesilent2025/dbskill/blob/d102fa09dabe5cb7f547c8bf7918c6d6e727cd12/LICENSE)。本库只提供指向它们的索引和安装方法。

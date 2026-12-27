@@ -16,7 +16,7 @@
 
 先用会议纪要提取双方确认的验收标准。用项目风险预判找出标准模糊、现场条件未就绪等隐患，再把确认过的风险交给高级项目管理，补进进度表和周报。建议新增的缓解措施与会上已有的承诺要分列。
 
-如果讨论的是项目值不值得接，先用[商务决策助手](../business-thinking/business-decision-assistant/SKILL.md)。如果目标是签约前协调客户审批，则用[商务业务类](../business-development/)的成交推进计划。
+如果讨论的是项目值不值得接，先用[商务决策助手](../personal-custom/business-decision-assistant/SKILL.md)。如果目标是签约前协调客户审批，则用[商务业务类](../business-development/)的成交推进计划。
 
 ### 试算一次资源缺口
 

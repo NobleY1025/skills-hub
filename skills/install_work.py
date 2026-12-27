@@ -73,9 +73,13 @@ def prepare(items, sources, stage):
 
 def main(category=None):
     data = json.loads((ROOT / "work-skills.json").read_text(encoding="utf-8"))
-    catalog = [i for i in data["skills"] if not category or i["category"] == category]
+    catalog = data["skills"]
+    choices = [i["name"] for i in catalog if not category or i["category"] == category]
+    # Keep the former business-thinking --only example working after the move.
+    if category == "business-thinking":
+        choices.append("business-decision-assistant")
     parser = argparse.ArgumentParser(description="安装商务与工作技能，跳过已有目录。")
-    parser.add_argument("--only", nargs="+", choices=[i["name"] for i in catalog], metavar="NAME",
+    parser.add_argument("--only", nargs="+", choices=choices, metavar="NAME",
                         help="只安装列出的调用名，多个名称用空格分隔")
     parser.add_argument("--dest", type=Path, default=HOME / "skills", help="目标技能目录")
     parser.add_argument("--dry-run", action="store_true", help="只显示计划，不联网、不写入")
@@ -85,7 +89,10 @@ def main(category=None):
     pending = []
     for item in catalog:
         name = item["name"]
-        if args.only and name not in args.only:
+        if args.only:
+            if name not in args.only:
+                continue
+        elif category and item["category"] != category:
             continue
         if not re.fullmatch("[a-z0-9-]+", name) or Path(item["path"]).name != name:
             parser.error(f"清单路径错误 {name}")

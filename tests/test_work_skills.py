@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1] / "skills"
 ASSISTANT = "business-decision-assistant"
-MATH = ROOT / "business-thinking" / ASSISTANT / "scripts/project_math.py"
+MATH = ROOT / "personal-custom" / ASSISTANT / "scripts/project_math.py"
 
 
 def run(script, *args, data=None):
@@ -21,8 +21,12 @@ class Installation(unittest.TestCase):
         catalog = json.loads((ROOT / "work-skills.json").read_text(encoding="utf-8"))
         items = catalog["skills"]
         self.assertEqual(len({x["name"] for x in items}), 21)
+        self.assertEqual([x["category"] for x in items if x["name"] == ASSISTANT], ["personal-custom"])
         with tempfile.TemporaryDirectory() as temp:
             dest = Path(temp) / "skills"
+            full = run(ROOT / "install_work.py", "--dry-run", "--dest", dest)
+            self.assertCountEqual([line.split()[1] for line in full.stdout.splitlines()[1:]],
+                                  [x["name"] for x in items])
             for category in {x["category"] for x in items}:
                 expected = {x["name"] for x in items if x["category"] == category}
                 preview = run(ROOT / category / "install.py", "--dry-run", "--dest", dest)
@@ -30,15 +34,21 @@ class Installation(unittest.TestCase):
                 self.assertEqual(names, expected)
             self.assertFalse(dest.exists())
 
+    def test_old_explicit_selection_after_move(self):
+        with tempfile.TemporaryDirectory() as temp:
+            preview = run(ROOT / "business-thinking/install.py", "--dry-run", "--dest", temp,
+                          "--only", ASSISTANT, "business-model")
+            self.assertCountEqual([line.split()[1] for line in preview.stdout.splitlines()[1:]],
+                                  [ASSISTANT, "business-model"])
+
     def test_offline_install_preserves_existing_skill(self):
         with tempfile.TemporaryDirectory() as temp:
-            args = (ROOT / "install_work.py", "--only", ASSISTANT, "--dest", temp)
-            run(*args)
+            run(ROOT / "personal-custom/install.py", "--dest", temp)
             skill = Path(temp) / ASSISTANT
             self.assertTrue((skill / "scripts/project_math.py").is_file())
             entry = skill / "SKILL.md"
             entry.write_text("local edits", encoding="utf-8")
-            run(*args)
+            run(ROOT / "install_work.py", "--only", ASSISTANT, "--dest", temp)
             self.assertEqual(entry.read_text(encoding="utf-8"), "local edits")
             self.assertEqual(list(Path(temp).iterdir()), [skill])
 
