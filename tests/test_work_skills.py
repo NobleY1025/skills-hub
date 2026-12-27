@@ -9,6 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1] / "skills"
 ASSISTANT = "business-decision-assistant"
 PROJECT_PPT = "business-project-ppt"
+STOCK_FUND = "cn-stock-fund-brief"
 MATH = ROOT / "personal-custom" / ASSISTANT / "scripts/project_math.py"
 
 
@@ -21,10 +22,10 @@ class Installation(unittest.TestCase):
     def test_categories_preview_without_writes(self):
         catalog = json.loads((ROOT / "work-skills.json").read_text(encoding="utf-8"))
         items = catalog["skills"]
-        self.assertEqual(len({x["name"] for x in items}), 22)
-        self.assertEqual(len(items), 22)
+        self.assertEqual(len({x["name"] for x in items}), 23)
+        self.assertEqual(len(items), 23)
         self.assertCountEqual([x["name"] for x in items if x["category"] == "personal-custom"],
-                              [ASSISTANT, PROJECT_PPT])
+                              [ASSISTANT, PROJECT_PPT, STOCK_FUND])
         with tempfile.TemporaryDirectory() as temp:
             dest = Path(temp) / "skills"
             full = run(ROOT / "install_work.py", "--dry-run", "--dest", dest)
@@ -53,7 +54,26 @@ class Installation(unittest.TestCase):
             entry.write_text("local edits", encoding="utf-8")
             run(ROOT / "install_work.py", "--only", ASSISTANT, "--dest", temp)
             self.assertEqual(entry.read_text(encoding="utf-8"), "local edits")
-            self.assertCountEqual(list(Path(temp).iterdir()), [skill, Path(temp) / PROJECT_PPT])
+            self.assertCountEqual(list(Path(temp).iterdir()), [skill, Path(temp) / PROJECT_PPT, Path(temp) / STOCK_FUND])
+
+    def test_stock_fund_only_and_free_default(self):
+        with tempfile.TemporaryDirectory() as temp:
+            run(ROOT / "personal-custom/install.py", "--only", STOCK_FUND, "--dest", temp)
+            skill = Path(temp) / STOCK_FUND
+            self.assertEqual(list(Path(temp).iterdir()), [skill])
+            files = {"SKILL.md", "agents/openai.yaml", "scripts/check.py",
+                     "scripts/miaoxiang.py", "scripts/public.py", "scripts/show.swift",
+                     "references/decision.md", "references/eastmoney.md",
+                     "references/evidence.md", "references/review.md"}
+            self.assertEqual({p.relative_to(skill).as_posix()
+                              for p in skill.rglob("*") if p.is_file()}, files)
+            case = {"entry": 10, "exit": 10.03, "quantity": 400, "fixed_costs": [5, 5, 2, 4]}
+            result = run(skill / "scripts/check.py", data=json.dumps(case))
+            self.assertEqual(json.loads(result.stdout)["net"], "-4.0000")
+            with self.assertRaises(subprocess.CalledProcessError) as blocked:
+                run(skill / "scripts/miaoxiang.py", "query", "fund", data="模拟基金净值")
+            self.assertEqual(json.loads(blocked.exception.stdout)["reason"],
+                             "points_disabled_use_public")
 
     def test_project_ppt_selective_install_and_local_edits(self):
         with tempfile.TemporaryDirectory() as temp:

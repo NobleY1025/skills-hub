@@ -1,10 +1,10 @@
 # Skills Hub · Codex 技能库
 
-本库收录 **8 个分类、38 个技能**。点击分类查看每个技能的用途、来源、安装方法和示例。
+本库收录 **8 个分类、39 个技能**。点击分类查看每个技能的用途、来源、安装方法和示例。
 
 | 分类 | 已收录 | 能完成的工作 |
 | --- | ---: | --- |
-| [个人定制类](skills/personal-custom/) | 2 | 商务决策助手评估报价、垫资和交付条件，商务项目管理 PPT 制作项目汇报与评审材料 |
+| [个人定制类](skills/personal-custom/) | 3 | 评估商务决策、制作项目汇报 PPT、核查 A 股与基金行情和风险 |
 | [视频生产](skills/video-production/) | 11 | 中文脚本、分镜、实拍剪辑、动效、批量渲染、生成式素材、配音转写与字幕审校 |
 | [PPT 制作](skills/ppt/) | 4 | 原生模板套版、图片版演示文稿、截图还原、可编辑 PPTX |
 | [模拟类](skills/simulation/) | 1 | 用女娲从公开资料中提炼人物的思考方式，生成可复用的人物视角技能 |
@@ -41,7 +41,7 @@
 python3 skills/personal-custom/install.py
 ```
 
-可离线安装[商务决策助手](skills/personal-custom/business-decision-assistant/SKILL.md)和[商务项目管理 PPT](skills/personal-custom/business-project-ppt/SKILL.md)。只安装项目汇报技能时，在命令末尾加 `--only business-project-ppt`。已有同名目录会跳过。
+可离线安装[商务决策助手](skills/personal-custom/business-decision-assistant/SKILL.md)、[商务项目管理 PPT](skills/personal-custom/business-project-ppt/SKILL.md)和 [A 股与基金助手](skills/personal-custom/cn-stock-fund-brief/SKILL.md)。只安装其中一项时，在命令末尾加 `--only` 和调用名，例如 `--only cn-stock-fund-brief` 或 `--only business-project-ppt`。已有同名目录会跳过。
 
 ### PPT 制作
 
@@ -69,7 +69,7 @@ python skills/simulation/install.py
 
 ### 商务与工作
 
-商务与工作四类共 20 项专项技能。全量安装也包含个人定制类的 2 项技能，合计 22 项。以下命令依次用于预览、全量安装和按名称选装。各分类也可以单独运行自己的 `install.py`。
+商务与工作四类共 20 项专项技能。全量安装也包含个人定制类的 3 项技能，合计 23 项。以下命令依次用于预览、全量安装和按名称选装。各分类也可以单独运行自己的 `install.py`。
 
 ```sh
 python3 skills/install_work.py --dry-run

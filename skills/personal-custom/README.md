@@ -24,6 +24,16 @@
 
 > 用 $business-project-ppt 把这份会议记录和上周计划整理成项目汇报。标明哪些任务有延期风险、谁需要在什么时候作决定。待核实的数据保留标记。
 
+## [A 股与基金助手](cn-stock-fund-brief/SKILL.md)
+
+用 `$cn-stock-fund-brief` 核对沪深京 A 股、境内 ETF 和公募基金的行情、公告与净值。它会标明数据时间，区分已确认的事实、可能的原因和仍需验证的条件。支持离线核算交易成本和账户回撤。
+
+> 用 $cn-stock-fund-brief 帮我看一眼这张自选截图。过去三个交易日有哪些重要公告？把已经过期的提醒单独列出，给我一条下次应该核实的条件。
+
+默认查免费公开来源，行情可能延迟。安装不会连接账户、消耗妙想积分、开启提醒或下单。使用妙想需要单独授权，扫码和钥匙串功能依赖 macOS 与 Swift。请勿提交账户资料、持仓截图或密钥。
+
+[信息源和授权说明](cn-stock-fund-brief/references/eastmoney.md) · [交易成本和回撤示例](cn-stock-fund-brief/references/decision.md)
+
 ## 安装
 
 在仓库根目录运行第一条命令预览，第二条命令离线安装本类技能。
@@ -38,6 +48,7 @@ python3 skills/personal-custom/install.py
 ```sh
 python3 skills/personal-custom/install.py --only business-project-ppt
 python3 skills/personal-custom/install.py --only business-decision-assistant
+python3 skills/personal-custom/install.py --only cn-stock-fund-brief
 ```
 
-要同时安装这两项和商务与工作四类的 20 个专项技能，运行 `python3 skills/install_work.py`。已有同名目录会跳过，原有调用名和本机安装位置保持不变。
+要同时安装这三项和商务与工作四类的 20 个专项技能，运行 `python3 skills/install_work.py`。已有同名目录会跳过，原有调用名和本机安装位置保持不变。

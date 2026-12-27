@@ -65,6 +65,13 @@
       "path": "personal-custom/business-project-ppt"
     },
     {
+      "name": "cn-stock-fund-brief",
+      "category": "personal-custom",
+      "title": "A 股与基金助手",
+      "source": "local",
+      "path": "personal-custom/cn-stock-fund-brief"
+    },
+    {
       "name": "dbs-diagnosis",
       "category": "business-thinking",
       "title": "商业模式诊断",
